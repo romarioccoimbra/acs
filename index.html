@@ -127,7 +127,21 @@ body.pb .ficha .apres-greeting{font-weight:900}
 .printing .ficha.print-target.aviso .aviso-field .aviso-input{font-size:5.8pt}
 .printing .ficha.print-target.aviso .aviso-input:focus{background:transparent}
 .printing .ficha.print-target.aviso .aviso-cut{display:none}
-.printing .ficha.print-target{display:block!important}.printing .ficha.print-target .sheet-side{break-after:auto!important;page-break-after:auto!important;min-height:0!important;margin:0!important}.printing .ficha.print-target.duplex .sheet-side:nth-of-type(3){break-before:page;page-break-before:always;break-inside:avoid;page-break-inside:avoid}.printing .ficha.print-target.alertas .sheet-side + .sheet-side{break-before:page;page-break-before:always;break-inside:avoid;page-break-inside:avoid}}
+.printing .ficha.print-target{display:block!important}.printing .ficha.print-target .sheet-side{break-after:auto!important;page-break-after:auto!important;min-height:0!important;margin:0!important}.printing .ficha.print-target.duplex .sheet-side:nth-of-type(3){break-before:page;page-break-before:always;break-inside:avoid;page-break-inside:avoid}.printing .ficha.print-target.alertas .sheet-side + .sheet-side{break-before:page;page-break-before:always;break-inside:avoid;page-break-inside:avoid}
+.printing .ficha.print-target#c3{width:190mm;max-width:190mm;min-height:0!important;padding:0!important;margin:0!important;font-size:9pt}
+.printing .ficha.print-target#c3 .sheet-side{padding:0!important;margin:0!important;border:0!important;break-inside:avoid;page-break-inside:avoid}
+.printing .ficha.print-target#c3 .stitle{font-size:8pt;margin:5px 0 4px;padding-bottom:3px}
+.printing .ficha.print-target#c3 .grid{gap:4px 8px}
+.printing .ficha.print-target#c3 label{font-size:7pt;margin-bottom:1px}
+.printing .ficha.print-target#c3 input[type=text]{font-size:8pt;padding:2px}
+.printing .ficha.print-target#c3 table{font-size:7pt;margin:3px 0 5px}
+.printing .ficha.print-target#c3 th{font-size:6.5pt;padding:3px}
+.printing .ficha.print-target#c3 td{padding:2px 3px}
+.printing .ficha.print-target#c3 td input.cell-edit{height:17px;font-size:7pt}
+.printing .ficha.print-target#c3 td input[type=checkbox]{width:11px;height:11px;margin:0}
+.printing .ficha.print-target#c3 .badge{font-size:7pt;margin-bottom:3px;padding:3px 7px}
+.printing .ficha.print-target#c3 .footer{margin-top:5px;padding-top:3px;font-size:6.5pt}
+}
 .alertas .sheet-side{margin:0 0 18px;padding:14px 16px;border:1px solid #d7ded6;border-radius:12px;background:#fff}
 .alertas .alert-group{border:1px solid #cbd4cc;border-radius:10px;overflow:hidden;margin:13px 0 16px;break-inside:avoid;page-break-inside:avoid;background:#fff;box-shadow:0 2px 6px #263b2d0a}
 .alertas .alert-head{display:flex;align-items:center;gap:9px;background:#245b49;color:white;font-weight:800;font-size:13px;letter-spacing:.25px;padding:10px 13px}
@@ -232,22 +246,15 @@ const c3unico = `
 <div class="sheet-side">
  <span class="badge">C3 • acompanhamento da gestação</span>
  ${title('Identificação da gestante')}
- <div class="grid">${field('Nome da gestante','s6')}${datefield('Data da atualização/visita','s3')}${field('Microárea','s3')}${datefield('Data provável do parto','s3')}${field('Idade gestacional relatada','s3')}${field('Endereço / telefone','s6')}</div>
+ <div class="grid">${field('Nome da gestante','s6')}${datefield('Data da atualização/visita','s3')}${field('Microárea','s3')}${datefield('Data provável do parto','s3')}${datefield('Data do DUM','s3')}${field('Endereço / telefone','s6')}</div>
  ${title('Metas do indicador C3 — pré-natal')}
  ${editableCheckRows(['1ª consulta com médico/enfermeiro até a 12ª semana gestacional','Pelo menos 7 consultas com médico/enfermeiro durante a gestação — contagem: ____ / 7','Pelo menos 7 registros de pressão arterial durante a gestação — contagem: ____ / 7','Pelo menos 7 registros simultâneos de peso e altura durante a gestação — contagem: ____ / 7','Pelo menos 3 visitas do ACS/TACS após a primeira consulta pré-natal — contagem: ____ / 3','dTpa registrada a partir da 20ª semana nesta gestação','Testes/exames para sífilis, HIV e hepatites B/C avaliados no 1º trimestre','Testes/exames para sífilis e HIV avaliados no 3º trimestre','Pelo menos 1 atendimento/atividade de saúde bucal durante a gestação'])}
  <div class="note green">O ACS acompanha a realização e os registros, orienta e comunica pendências. Consultas, exames, aferições e procedimentos são responsabilidade dos profissionais habilitados.</div>
-</div>
-<div class="sheet-side">
  <span class="badge">C3 • acompanhamento do puerpério</span>
  ${title('Informações após o parto')}
  <div class="grid">${datefield('Data do parto','s4')}${field('Dias após o parto','s4')}${datefield('Data da visita pós-parto','s4')}${field('Nome / contato atualizado (se necessário)','s8')}</div>
  ${title('Metas do indicador C3 — puerpério')}
  ${editableCheckRows(['Pelo menos 1 consulta com médico/enfermeiro no período pós-parto','Pelo menos 1 visita domiciliar do ACS/TACS no período pós-parto'])}
- ${title('Histórico de visitas e contatos do ACS')}
- ${editableTable(['Data','Fase (gestação/pós-parto)','Relato / observação / orientação','Pendência / ação combinada'],5)}
- ${title('Pendências e plano de acompanhamento')}
- <div class="grid">${area('Dúvidas, barreiras de acesso ou rede de apoio','s6')}${area('Pendências comunicadas à equipe / profissional avisado','s6')}${area('Orientações realizadas e próximo passo combinado','full')}</div>
- <div class="note">Aborde assuntos sensíveis com privacidade e respeito. Em situações que precisem de avaliação profissional, siga o fluxo local e comunique a equipe. Esta ficha não substitui os registros clínicos.</div>
 </div>`;
 
 
